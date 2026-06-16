@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Magic Costinești — Apartamente premium la 100m de plajă</title>
+<meta name="description" content="Magic Costinești — apartamente self-catering elegante, la doar 100 m de plajă, în centrul stațiunii Costinești. Aer condiționat, parcare gratuită, terasă. Rezervă acum." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#0a1f33;
+    --ink-soft:#3c5066;
+    --muted:#6b8095;
+    --line:#e7edf3;
+    --line-soft:#eef3f8;
+    --paper:#ffffff;
+    --mist:#f6f9fc;
+    --shell:#fbfcfe;
+
+    --navy:#0e2a47;
+    --navy-deep:#081d33;
+    --azure:#1a6fc4;
+    --azure-deep:#0b4a82;
+
+    --gold:#c9a44c;
+    --gold-deep:#a8852f;
+    --gold-soft:#f3ead4;
+
+    --sky:#eef5fc;
+    --shadow:0 30px 70px -32px rgba(8,29,51,.42);
+    --shadow-sm:0 16px 40px -24px rgba(8,29,51,.34);
+    --shadow-gold:0 18px 44px -22px rgba(168,133,47,.45);
+    --maxw:1220px;
+    --r:4px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Montserrat',system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.7;
+    font-weight:300;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4,.serif{font-family:'Cormorant',Georgia,serif;font-weight:500;letter-spacing:.005em;color:var(--ink);line-height:1.08}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--gold);color:#fff}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px}
+
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:.7rem;
+    font-size:.7rem;letter-spacing:.36em;text-transform:uppercase;
+    font-weight:600;color:var(--gold-deep);font-family:'Montserrat',sans-serif;
+  }
+  .eyebrow::before{content:"";width:30px;height:1px;background:var(--gold);display:inline-block}
+  .section-head.center .eyebrow{justify-content:center}
+
+  .btn{
+    display:inline-flex;align-items:center;gap:.6rem;
+    padding:1rem 2.1rem;border-radius:2px;font-size:.74rem;
+    letter-spacing:.2em;text-transform:uppercase;font-weight:600;
+    transition:.4s cubic-bezier(.2,.7,.3,1);cursor:pointer;border:1px solid transparent;
+    font-family:'Montserrat',sans-serif;position:relative;
+  }
+  .btn-primary{background:var(--gold);color:#fff;box-shadow:var(--shadow-gold)}
+  .btn-primary:hover{background:var(--gold-deep);transform:translateY(-2px)}
+  .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+  .btn-ghost:hover{background:rgba(255,255,255,.12);border-color:#fff}
+  .btn-dark{background:var(--navy);color:#fff}
+  .btn-dark:hover{background:var(--gold);transform:translateY(-2px)}
+  .btn-outline{background:transparent;color:var(--navy);border-color:rgba(14,42,71,.28)}
+  .btn-outline:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+  /* NAV */
+  header.nav{
+    position:fixed;top:0;left:0;right:0;z-index:60;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:24px 40px;transition:.45s ease;
+  }
+  header.nav.scrolled{
+    background:rgba(255,255,255,.82);backdrop-filter:blur(18px) saturate(1.4);
+    -webkit-backdrop-filter:blur(18px) saturate(1.4);
+    padding:13px 40px;box-shadow:0 1px 0 var(--line),0 12px 30px -26px rgba(8,29,51,.5);
+  }
+  .brand{display:flex;align-items:center;gap:.85rem;color:#fff;transition:.45s}
+  .brand .mark{
+    width:42px;height:42px;border:1px solid currentColor;border-radius:50%;
+    display:grid;place-items:center;font-family:'Cormorant';font-weight:600;font-size:1.35rem;
+    position:relative;
+  }
+  .brand .mark::after{content:"";position:absolute;inset:4px;border:1px solid rgba(201,164,76,.55);border-radius:50%}
+  .brand .name{font-family:'Cormorant';font-weight:600;font-size:1.4rem;letter-spacing:.22em;text-transform:uppercase;line-height:1}
+  .brand .name small{display:block;font-size:.5rem;letter-spacing:.46em;color:var(--gold);opacity:.95;margin-top:4px;font-family:'Montserrat';font-weight:600}
+  header.nav.scrolled .brand{color:var(--navy)}
+  nav.links{display:flex;align-items:center;gap:2.2rem}
+  nav.links a{
+    color:rgba(255,255,255,.92);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;
+    position:relative;transition:.3s;
+  }
+  nav.links a:not(.nav-cta)::after{content:"";position:absolute;left:0;bottom:-7px;height:1px;width:0;background:var(--gold);transition:.35s}
+  nav.links a:not(.nav-cta):hover::after{width:100%}
+  nav.links a:not(.nav-cta):hover{color:#fff}
+  header.nav.scrolled nav.links a:not(.nav-cta){color:var(--ink-soft)}
+  header.nav.scrolled nav.links a:not(.nav-cta):hover{color:var(--navy)}
+  .lang{display:flex;align-items:center;gap:.15rem;font-size:.72rem;font-weight:600;letter-spacing:.1em;color:#fff}
+  header.nav.scrolled .lang{color:var(--navy)}
+  .lang button{background:none;border:none;color:inherit;cursor:pointer;padding:.2rem .35rem;opacity:.5;font:inherit;letter-spacing:.1em;transition:.3s}
+  .lang button:hover{opacity:.85}
+  .lang button.active{opacity:1;color:var(--gold-deep)}
+  header.nav .lang button.active{color:var(--gold)}
+  header.nav.scrolled .lang button.active{color:var(--gold-deep)}
+  .lang span{opacity:.35}
+  .nav-cta{margin-left:.5rem;padding:.7rem 1.5rem !important}
+  .burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px}
+  .burger span{width:26px;height:1.5px;background:#fff;transition:.3s}
+  header.nav.scrolled .burger span{background:var(--navy)}
+
+  /* HERO */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:center;color:#fff;overflow:hidden}
+  .hero .bg{position:absolute;inset:0;background:
+    linear-gradient(110deg,rgba(8,29,51,.78) 0%,rgba(8,29,51,.42) 48%,rgba(8,29,51,.30) 100%),
+    linear-gradient(0deg,rgba(8,29,51,.6) 0%,rgba(8,29,51,0) 40%),
+    url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2000&q=80') center/cover;
+    transform:scale(1.06);animation:slowzoom 20s ease-out forwards}
+  @keyframes slowzoom{to{transform:scale(1)}}
+  .hero-inner{position:relative;z-index:2;max-width:var(--maxw);margin:0 auto;padding:0 32px;width:100%}
+  .hero .eyebrow{color:var(--gold)}
+  .hero .eyebrow::before{background:var(--gold)}
+  .hero h1{font-size:clamp(3rem,7vw,6rem);font-weight:500;margin:1.4rem 0 1.5rem;max-width:16ch;color:#fff}
+  .hero h1 em{font-style:italic;font-weight:400;color:var(--gold-soft)}
+  .hero p.lead{font-size:1.16rem;font-weight:300;max-width:48ch;color:#e7eef6;margin-bottom:2.6rem;line-height:1.75}
+  .hero-actions{display:flex;gap:1.1rem;flex-wrap:wrap}
+  .scroll-cue{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);z-index:2;color:#fff;font-size:.62rem;letter-spacing:.34em;text-transform:uppercase;opacity:.85;display:flex;flex-direction:column;align-items:center;gap:12px}
+  .scroll-cue .ln{width:1px;height:50px;background:linear-gradient(var(--gold),transparent);animation:cue 2.2s infinite}
+  @keyframes cue{0%{opacity:.2;transform:scaleY(.4);transform-origin:top}50%{opacity:1}100%{opacity:.2;transform:scaleY(1)}}
+
+  /* STAT STRIP */
+  .strip{background:var(--navy);color:#fff;position:relative}
+  .strip::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  .strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:1px}
+  .strip .cell{padding:44px 26px;text-align:center;position:relative}
+  .strip .cell+.cell::before{content:"";position:absolute;left:0;top:28px;bottom:28px;width:1px;background:rgba(255,255,255,.12)}
+  .strip .num{font-family:'Cormorant';font-weight:600;font-size:2.8rem;color:#fff;line-height:1}
+  .strip .num b{color:var(--gold);font-weight:600}
+  .strip .lbl{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:#9fb6cb;margin-top:.7rem;font-weight:500}
+
+  /* SECTION */
+  section{padding:130px 0}
+  .section-head{max-width:660px;margin-bottom:64px}
+  .section-head.center{margin:0 auto 66px;text-align:center}
+  .section-head h2{font-size:clamp(2.4rem,4.4vw,3.7rem);margin-top:1.1rem}
+  .section-head p{color:var(--muted);font-size:1.08rem;font-weight:300;margin-top:1.2rem;line-height:1.75}
+
+  /* ABOUT */
+  .about{background:var(--paper)}
+  .about-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:80px;align-items:center}
+  .about-copy p{color:var(--ink-soft);font-weight:300;margin-bottom:1.3rem;font-size:1.06rem;line-height:1.8}
+  .about-copy h2{font-size:clamp(2.3rem,3.8vw,3.4rem);margin:1.1rem 0 1.8rem}
+  .about-media{position:relative}
+  .about-media .frame{position:relative;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+  .about-media .frame::after{content:"";position:absolute;inset:0;border:1px solid rgba(255,255,255,.5);border-radius:var(--r);pointer-events:none}
+  .about-media img{width:100%;height:600px;object-fit:cover}
+  .about-media .tag{
+    position:absolute;left:-30px;bottom:46px;background:#fff;padding:28px 34px;border-radius:var(--r);
+    box-shadow:var(--shadow);max-width:240px;border-bottom:3px solid var(--gold);
+  }
+  .about-media .tag .num{font-family:'Cormorant';font-size:3rem;font-weight:600;color:var(--navy);line-height:1}
+  .about-media .tag .txt{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:.5rem;font-weight:500}
+
+  /* AMENITIES */
+  .amen{background:var(--shell)}
+  .amen-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  .amen-card{background:#fff;padding:42px 32px;border:1px solid var(--line);border-radius:var(--r);transition:.45s cubic-bezier(.2,.7,.3,1);position:relative;overflow:hidden}
+  .amen-card::before{content:"";position:absolute;top:0;left:0;width:100%;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:.45s}
+  .amen-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-sm);border-color:transparent}
+  .amen-card:hover::before{transform:scaleX(1)}
+  .amen-card .ic{width:30px;height:30px;color:var(--gold-deep);margin-bottom:22px;stroke-width:1.3}
+  .amen-card h3{font-size:1.5rem;font-weight:600;margin-bottom:.6rem}
+  .amen-card p{font-size:.92rem;color:var(--muted);font-weight:300;line-height:1.7}
+
+  /* ACCOMMODATION */
+  .rooms{background:var(--paper)}
+  .rooms-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+  .room{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff;transition:.45s cubic-bezier(.2,.7,.3,1)}
+  .room:hover{box-shadow:var(--shadow);transform:translateY(-6px);border-color:transparent}
+  .room .ph{height:360px;overflow:hidden;position:relative}
+  .room .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,29,51,.25),transparent 45%)}
+  .room .ph img{width:100%;height:100%;object-fit:cover;transition:.9s cubic-bezier(.2,.7,.3,1)}
+  .room:hover .ph img{transform:scale(1.07)}
+  .room .body{padding:38px 38px 42px}
+  .room .body .meta{display:flex;gap:1.5rem;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-deep);font-weight:600;margin-bottom:1.1rem}
+  .room .body .meta span{position:relative}
+  .room .body .meta span+span::before{content:"";position:absolute;left:-.85rem;top:50%;transform:translateY(-50%);width:3px;height:3px;border-radius:50%;background:var(--gold)}
+  .room h3{font-size:2rem;font-weight:600;margin-bottom:1.2rem}
+  .room ul{list-style:none;margin-bottom:2rem}
+  .room ul li{padding:.6rem 0;border-bottom:1px solid var(--line-soft);color:var(--ink-soft);font-size:.95rem;font-weight:300;display:flex;align-items:center;gap:.85rem}
+  .room ul li svg{width:16px;height:16px;color:var(--gold-deep);flex:none;stroke-width:2.4}
+
+  /* GALLERY */
+  .gallery{background:var(--navy);position:relative}
+  .gallery::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  .gallery .section-head h2,.gallery .section-head{color:#fff}
+  .gallery .section-head p{color:#9fb6cb}
+  .gallery .section-head .eyebrow{color:var(--gold)}
+  .g-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:16px}
+  .g-grid figure{overflow:hidden;border-radius:var(--r);position:relative}
+  .g-grid figure::after{content:"";position:absolute;inset:0;border:1px solid rgba(255,255,255,.08);border-radius:var(--r);transition:.4s}
+  .g-grid figure:hover::after{border-color:rgba(201,164,76,.6)}
+  .g-grid img{width:100%;height:100%;object-fit:cover;transition:.9s ease}
+  .g-grid figure:hover img{transform:scale(1.09)}
+  .g-grid .tall{grid-row:span 2}
+  .g-grid .wide{grid-column:span 2}
+
+  /* REVIEWS */
+  .reviews{background:var(--mist)}
+  .rev-top{display:flex;align-items:flex-end;gap:48px;flex-wrap:wrap;margin-bottom:60px}
+  .rev-score{flex:none;text-align:center;background:var(--navy);color:#fff;border-radius:var(--r);padding:40px 50px;box-shadow:var(--shadow-sm);border-bottom:3px solid var(--gold)}
+  .rev-score .big{font-family:'Cormorant';font-size:4.4rem;font-weight:600;color:#fff;line-height:1}
+  .rev-score .stars{color:var(--gold);letter-spacing:.24em;margin:.5rem 0;font-size:1.05rem}
+  .rev-score .cap{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:#9fb6cb;font-weight:500}
+  .rev-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .rev{border:1px solid var(--line);border-radius:var(--r);padding:38px 34px;background:#fff;transition:.45s;position:relative}
+  .rev:hover{box-shadow:var(--shadow-sm);transform:translateY(-5px);border-color:transparent}
+  .rev .q{font-size:3.4rem;color:var(--gold);font-family:'Cormorant';line-height:.6;margin-bottom:1rem;opacity:.85}
+  .rev p{color:var(--ink-soft);font-weight:400;font-size:1.08rem;margin-bottom:1.6rem;font-style:italic;font-family:'Cormorant';line-height:1.5}
+  .rev .who{font-size:.82rem;letter-spacing:.08em;color:var(--ink);font-weight:600}
+  .rev .when{font-size:.74rem;color:var(--muted);font-weight:300;margin-top:.2rem}
+
+  /* LOCATION */
+  .loc{background:var(--paper)}
+  .loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+  .loc h2{font-size:clamp(2.3rem,3.8vw,3.4rem);margin-top:1.1rem}
+  .loc-list{list-style:none;margin-top:2rem}
+  .loc-list li{display:flex;align-items:center;gap:1.1rem;padding:1.15rem 0;border-bottom:1px solid var(--line-soft);color:var(--ink-soft);font-weight:300}
+  .loc-list li b{color:var(--navy);font-weight:600;margin-left:auto;font-family:'Cormorant';font-size:1.3rem}
+  .loc-list li svg{width:20px;height:20px;color:var(--gold-deep);flex:none;stroke-width:1.5}
+  .map-frame{border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);height:520px;border:1px solid var(--line);position:relative}
+  .map-frame::after{content:"";position:absolute;inset:0;border:1px solid rgba(255,255,255,.4);border-radius:var(--r);pointer-events:none}
+  .map-frame iframe{width:100%;height:100%;border:0;filter:grayscale(.2) contrast(1.03)}
+
+  /* CTA BAND */
+  .cta{position:relative;color:#fff;text-align:center;padding:150px 0;overflow:hidden}
+  .cta .bg{position:absolute;inset:0;background:linear-gradient(rgba(8,29,51,.82),rgba(8,29,51,.86)),url('https://images.unsplash.com/photo-1505228395891-9a51e7e86bf6?auto=format&fit=crop&w=2000&q=80') center/cover fixed}
+  .cta .inner{position:relative;z-index:2;max-width:780px;margin:0 auto;padding:0 32px}
+  .cta .eyebrow{color:var(--gold);justify-content:center}
+  .cta h2{color:#fff;font-size:clamp(2.6rem,5vw,4rem);margin:1.2rem 0 1.4rem}
+  .cta p{color:#dbe7f2;font-weight:300;font-size:1.14rem;margin-bottom:2.8rem;line-height:1.75}
+  .cta-contacts{display:flex;gap:2.8rem;justify-content:center;flex-wrap:wrap;margin-bottom:2.8rem}
+  .cta-contacts a{display:flex;align-items:center;gap:.7rem;font-size:1.05rem;font-weight:300;color:#fff;transition:.3s}
+  .cta-contacts a:hover{color:var(--gold)}
+  .cta-contacts svg{width:20px;height:20px;color:var(--gold)}
+
+  /* FOOTER */
+  footer.ft{background:var(--navy-deep);color:#90a8be;padding:84px 0 36px}
+  .ft-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:54px;padding-bottom:52px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .ft .brand{color:#fff;margin-bottom:1.5rem}
+  .ft p{font-weight:300;font-size:.95rem;max-width:34ch;line-height:1.8}
+  .ft h4{color:#fff;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;font-family:'Montserrat';margin-bottom:1.4rem}
+  .ft ul{list-style:none}
+  .ft ul li{padding:.45rem 0;font-weight:300;font-size:.95rem;transition:.3s}
+  .ft ul li a{transition:.3s}
+  .ft ul li a:hover{color:var(--gold)}
+  .ft-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;padding-top:28px;font-size:.8rem;color:#6b8197}
+  .ft-social{display:flex;gap:1rem}
+  .ft-social a{width:40px;height:40px;border:1px solid rgba(255,255,255,.16);border-radius:50%;display:grid;place-items:center;transition:.35s}
+  .ft-social a:hover{background:var(--gold);border-color:var(--gold);color:#fff;transform:translateY(-3px)}
+  .ft-social svg{width:17px;height:17px}
+
+  .reveal{opacity:0;transform:translateY(32px);transition:.95s cubic-bezier(.16,.7,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(prefers-reduced-motion:reduce){
+    *{animation-duration:.001ms !important;transition-duration:.001ms !important}
+    .hero .bg{animation:none;transform:none}
+    .reveal{opacity:1;transform:none}
+  }
+
+  @media(max-width:980px){
+    .about-grid,.loc-grid{grid-template-columns:1fr;gap:48px}
+    .amen-grid{grid-template-columns:repeat(2,1fr)}
+    .rooms-grid,.rev-cards{grid-template-columns:1fr}
+    .strip .wrap{grid-template-columns:repeat(2,1fr)}
+    .strip .cell+.cell::before{display:none}
+    .g-grid{grid-template-columns:repeat(2,1fr)}
+    .ft-grid{grid-template-columns:1fr;gap:36px}
+    .about-media img{height:440px}
+    section{padding:96px 0}
+  }
+  @media(max-width:680px){
+    nav.links{display:none}
+    .burger{display:flex}
+    nav.links.open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:#fff;padding:26px 36px;gap:1.4rem;box-shadow:var(--shadow-sm)}
+    nav.links.open a:not(.nav-cta){color:var(--ink-soft)}
+    nav.links.open .nav-cta{align-self:flex-start}
+    header.nav{padding:18px 24px}
+    .wrap{padding:0 24px}
+    section{padding:80px 0}
+    .amen-grid{grid-template-columns:1fr}
+    .g-grid{grid-template-columns:1fr;grid-auto-rows:230px}
+    .g-grid .wide,.g-grid .tall{grid-column:span 1;grid-row:span 1}
+    .cta-contacts{gap:1.3rem;flex-direction:column;align-items:center}
+    .about-media .tag{left:0}
+    .rev-top{gap:28px}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <a class="brand" href="#top">
+    <span class="mark">M</span>
+    <span class="name" data-i18n="brand">MAGIC<small>COSTINEȘTI</small></span>
+  </a>
+  <nav class="links" id="navlinks">
+    <a href="#about" data-i18n="nav_about">Despre</a>
+    <a href="#amenities" data-i18n="nav_amenities">Facilități</a>
+    <a href="#rooms" data-i18n="nav_rooms">Apartamente</a>
+    <a href="#gallery" data-i18n="nav_gallery">Galerie</a>
+    <a href="#location" data-i18n="nav_location">Locație</a>
+    <a href="#book" class="btn btn-outline nav-cta" data-i18n="nav_book">Rezervă</a>
+  </nav>
+  <div style="display:flex;align-items:center;gap:1.2rem">
+    <div class="lang" id="lang">
+      <button data-lang="ro" class="active">RO</button><span>/</span><button data-lang="en">EN</button>
+    </div>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="bg"></div>
+  <div class="hero-inner reveal">
+    <span class="eyebrow" data-i18n="hero_eyebrow">Costinești · Litoralul Românesc</span>
+    <h1 data-i18n="hero_title">Marea ta, <em>la 100 de pași</em> de confort.</h1>
+    <p class="lead" data-i18n="hero_lead">Apartamente self-catering elegante în inima stațiunii Costinești — aer condiționat, terasă privată și plaja la doar 100 de metri.</p>
+    <div class="hero-actions">
+      <a href="#book" class="btn btn-primary" data-i18n="hero_btn1">Verifică disponibilitatea</a>
+      <a href="#rooms" class="btn btn-ghost" data-i18n="hero_btn2">Vezi apartamentele</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><span data-i18n="scroll">Descoperă</span><span class="ln"></span></div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="wrap">
+    <div class="cell"><div class="num">8.9</div><div class="lbl" data-i18n="strip_rating">Scor oaspeți</div></div>
+    <div class="cell"><div class="num">100 <b>m</b></div><div class="lbl" data-i18n="strip_beach">Până la plajă</div></div>
+    <div class="cell"><div class="num">24/7</div><div class="lbl" data-i18n="strip_ac">Aer condiționat</div></div>
+    <div class="cell"><div class="num">0 <b>lei</b></div><div class="lbl" data-i18n="strip_parking">Parcare privată</div></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-copy reveal">
+      <span class="eyebrow" data-i18n="about_eyebrow">Bun venit</span>
+      <h2 data-i18n="about_title">Un refugiu liniștit, în centrul stațiunii.</h2>
+      <p data-i18n="about_p1">Magic Costinești este situat la doar 100 de metri de plajă, oferind apartamente cu aer condiționat, chicinete complet echipate și parcare privată gratuită. Fiecare spațiu are o zonă de living confortabilă, baie proprie cu duș și o terasă unde poți savura dimineața cu o cafea.</p>
+      <p data-i18n="about_p2">În imediata apropiere găsești restaurante, magazine, farmacii și Lacul Costinești, iar gara și stația de autobuz sunt la câteva minute de mers pe jos. Liniște, accesibilitate și marea de acasă — exact atât cât îți trebuie.</p>
+      <a href="#rooms" class="btn btn-outline" style="margin-top:1rem" data-i18n="about_btn">Explorează cazarea</a>
+    </div>
+    <div class="about-media reveal">
+      <div class="frame">
+        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1100&q=80" alt="Interior apartament Magic Costinești" />
+      </div>
+      <div class="tag">
+        <div class="num">100 m</div>
+        <div class="txt" data-i18n="about_tag">3 minute de mers până la mare</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AMENITIES -->
+<section class="amen" id="amenities">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow" data-i18n="amen_eyebrow">Confort &amp; facilități</span>
+      <h2 data-i18n="amen_title">Tot ce ai nevoie pentru un sejur perfect</h2>
+      <p data-i18n="amen_sub">Detalii gândite pentru relaxare deplină, de la check-in până la plecare.</p>
+    </div>
+    <div class="amen-grid">
+      <div class="amen-card reveal">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 8h18M5 8V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2M4 8v9a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V8M8 18v2m8-2v2"/></svg>
+        <h3 data-i18n="am1_t">Aer condiționat</h3>
+        <p data-i18n="am1_d">Climatizare în fiecare apartament pentru zilele toride de vară.</p>
+      </div>
+      <div class="amen-card reveal">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 11h18M6 11V7a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v4M5 11v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6M9 11V8h6v3"/></svg>
+        <h3 data-i18n="am2_t">Chicinetă echipată</h3>
+        <p data-i18n="am2_d">Plită, frigider și ustensile — gătești comod, în sistem self-catering.</p>
+      </div>
+      <div class="amen-card reveal">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 13l2-2 2 2 2-2 2 2 2-2 2 2 2-2 2 2M5 13v6h14v-6M12 3v5M9 6l3-3 3 3"/></svg>
+        <h3 data-i18n="am3_t">Parcare gratuită</h3>
+        <p data-i18n="am3_d">Loc de parcare privat, fără costuri suplimentare, în incintă.</p>
+      </div>
+      <div class="amen-card reveal">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5 13a9 9 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19h.01"/></svg>
+        <h3 data-i18n="am4_t">Wi-Fi gratuit</h3>
+        <p data-i18n="am4_d">Internet wireless în spațiile comune, pe toată durata sejurului.</p>
+      </div>
+      <div class="amen-card reveal">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 21V8l8-5 8 5v13M4 21h16M9 21v-6h6v6M9 11h.01M15 11h.01"/></svg>
+        <h3 data-i18n="am5_t">Terasă privată</h3>
+        <p data-i18n="am5_d">Masă și scaune pe terasă — micul dejun sau o seară la aer liber.</p>
+      </div>
+      <div class="amen-card reveal">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 18c1.5 0 1.5-1 3-1s1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1M3 14l9-9 9 9M6 12v6M18 12v6"/></svg>
+        <h3 data-i18n="am6_t">100 m de plajă</h3>
+        <p data-i18n="am6_d">Nisipul și marea la trei minute de mers pe jos din apartament.</p>
+      </div>
+      <div class="amen-card reveal">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <h3 data-i18n="am7_t">Check-in flexibil</h3>
+        <p data-i18n="am7_d">Recepție primitoare, check-in 15:00–20:00, personal vorbitor de engleză.</p>
+      </div>
+      <div class="amen-card reveal">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 21s-7-4.5-7-10a7 7 0 0 1 14 0c0 5.5-7 10-7 10z"/><circle cx="12" cy="11" r="2.5"/></svg>
+        <h3 data-i18n="am8_t">Poziție centrală</h3>
+        <p data-i18n="am8_d">Restaurante, magazine și Lacul Costinești la câțiva pași distanță.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROOMS -->
+<section class="rooms" id="rooms">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow" data-i18n="rooms_eyebrow">Cazare</span>
+      <h2 data-i18n="rooms_title">Apartamente pentru fiecare escapadă</h2>
+      <p data-i18n="rooms_sub">De la o evadare romantică în doi, la o vacanță relaxată în familie.</p>
+    </div>
+    <div class="rooms-grid">
+      <div class="room reveal">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1100&q=80" alt="Apartament studio" /></div>
+        <div class="body">
+          <div class="meta"><span data-i18n="r1_m1">25 m²</span><span data-i18n="r1_m2">2 persoane</span><span data-i18n="r1_m3">Studio</span></div>
+          <h3 data-i18n="r1_t">Studio cu o cameră</h3>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="r1_l1">Ideal pentru cupluri</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="r1_l2">Aer condiționat &amp; TV</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="r1_l3">Chicinetă cu plită &amp; frigider</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="r1_l4">Terasă cu masă și scaune</span></li>
+          </ul>
+          <a href="#book" class="btn btn-dark" data-i18n="r_btn">Cere ofertă</a>
+        </div>
+      </div>
+      <div class="room reveal">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1100&q=80" alt="Apartament cu 2 camere" /></div>
+        <div class="body">
+          <div class="meta"><span data-i18n="r2_m1">60 m²</span><span data-i18n="r2_m2">4 persoane</span><span data-i18n="r2_m3">2 camere</span></div>
+          <h3 data-i18n="r2_t">Apartament cu două camere</h3>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="r2_l1">Dormitor separat + living</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="r2_l2">Spațios — extra mare, 60 m²</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="r2_l3">Perfect pentru familii cu copii</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="r2_l4">Canapea, TV, frigider &amp; AC</span></li>
+          </ul>
+          <a href="#book" class="btn btn-dark" data-i18n="r_btn">Cere ofertă</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow" data-i18n="gal_eyebrow">Galerie</span>
+      <h2 data-i18n="gal_title">O privire asupra experienței</h2>
+      <p data-i18n="gal_sub">Lumină, mare și spații primitoare — Costinești, la cel mai bun nivel.</p>
+    </div>
+    <div class="g-grid reveal">
+      <figure class="tall"><img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=900&q=80" alt="Apartament luminos" /></figure>
+      <figure class="wide"><img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?auto=format&fit=crop&w=1200&q=80" alt="Plaja Costinești" /></figure>
+      <figure><img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80" alt="Baie modernă" /></figure>
+      <figure><img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=80" alt="Dormitor confortabil" /></figure>
+      <figure class="wide"><img src="https://images.unsplash.com/photo-1535827841776-24afc1e255ac?auto=format&fit=crop&w=1200&q=80" alt="Terasă cu vedere" /></figure>
+      <figure><img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=800&q=80" alt="Apus la mare" /></figure>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-i18n="rev_eyebrow">Recenzii oaspeți</span>
+      <h2 data-i18n="rev_title">Apreciat de cei care ne-au trecut pragul</h2>
+    </div>
+    <div class="rev-top reveal">
+      <div class="rev-score">
+        <div class="big">8.9</div>
+        <div class="stars">★★★★★</div>
+        <div class="cap" data-i18n="rev_cap">12 recenzii · „Bun”</div>
+      </div>
+      <p style="max-width:46ch;color:var(--muted);font-weight:300;font-size:1.08rem;line-height:1.75" data-i18n="rev_intro">Oaspeții ne laudă pentru liniște, curățenie, amplasarea aproape de plajă și personalul amabil de la recepție. Accesibilitate notată cu 10/10.</p>
+    </div>
+    <div class="rev-cards">
+      <div class="rev reveal">
+        <div class="q">“</div>
+        <p data-i18n="rev1_q">Liniște, aproape de plajă, aer condiționat, terasă cu masă și scaune, frigider și plită electrică!</p>
+        <div class="who" data-i18n="rev1_w">Monica P.</div>
+        <div class="when" data-i18n="rev1_d">Iunie 2025 · Studio 2 pers.</div>
+      </div>
+      <div class="rev reveal">
+        <div class="q">“</div>
+        <p data-i18n="rev2_q">Personal drăguț la recepție, camere mari, patul și canapeaua foarte comode. Recomand cu încredere.</p>
+        <div class="who" data-i18n="rev2_w">Adriana C.</div>
+        <div class="when" data-i18n="rev2_d">Iulie 2025 · Apartament 2 camere</div>
+      </div>
+      <div class="rev reveal">
+        <div class="q">“</div>
+        <p data-i18n="rev3_q">Primitor și curat. Au ținut cont că avem un copil micuț și ne-au cazat la parter. Foarte aproape de plajă.</p>
+        <div class="who" data-i18n="rev3_w">Claudia D.</div>
+        <div class="when" data-i18n="rev3_d">August 2025 · Familie</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="loc" id="location">
+  <div class="wrap loc-grid">
+    <div class="reveal">
+      <span class="eyebrow" data-i18n="loc_eyebrow">Locație</span>
+      <h2 data-i18n="loc_title">În inima Costineștiului</h2>
+      <p style="color:var(--muted);font-weight:300;margin-top:1.1rem" data-i18n="loc_addr">Strada Tineretului 66, 907090 Costinești, Județul Constanța</p>
+      <ul class="loc-list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13l9-9 9 9M6 12v6h12v-6"/></svg><span data-i18n="loc_1">Plaja</span><b>100 m</b></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="loc_2">Centrul stațiunii</span><b>595 m</b></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="16" height="12" rx="2"/><path d="M8 20h8M9 16v4M15 16v4"/></svg><span data-i18n="loc_3">Gară &amp; stație autobuz</span><b>~5 min</b></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 17c2-3 5-3 7 0M14 17c2-3 5-3 7 0M3 12c2-3 5-3 7 0M14 12c2-3 5-3 7 0"/></svg><span data-i18n="loc_4">Lacul Costinești</span><b>~700 m</b></li>
+      </ul>
+      <a href="https://www.google.com/maps/place/Magic+Costinesti/@43.9536127,28.6374508,17z" target="_blank" rel="noopener" class="btn btn-outline" style="margin-top:1.8rem" data-i18n="loc_btn">Deschide în Google Maps</a>
+    </div>
+    <div class="map-frame reveal">
+      <iframe loading="lazy" title="Magic Costinești" src="https://www.google.com/maps?q=43.9536127,28.6374508&z=16&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="book">
+  <div class="bg"></div>
+  <div class="inner reveal">
+    <span class="eyebrow" data-i18n="cta_eyebrow">Rezervă-ți vara</span>
+    <h2 data-i18n="cta_title">Marea de acasă te așteaptă</h2>
+    <p data-i18n="cta_sub">Contactează-ne direct pentru disponibilitate și cele mai bune tarife. Rezervare confirmată direct de unitate.</p>
+    <div class="cta-contacts">
+      <a href="tel:+40732146555"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>0732 146 555</a>
+      <a href="mailto:contact@magiccostinesti.ro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>contact@magiccostinesti.ro</a>
+    </div>
+    <a href="tel:+40732146555" class="btn btn-primary" data-i18n="cta_btn">Sună pentru rezervare</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-grid">
+      <div>
+        <div class="brand"><span class="mark">M</span><span class="name">MAGIC<small>COSTINEȘTI</small></span></div>
+        <p data-i18n="ft_about">Apartamente self-catering la 100 m de plajă, în centrul stațiunii Costinești. Confort, liniște și marea aproape de tine.</p>
+      </div>
+      <div>
+        <h4 data-i18n="ft_nav">Navigare</h4>
+        <ul>
+          <li><a href="#about" data-i18n="nav_about">Despre</a></li>
+          <li><a href="#rooms" data-i18n="nav_rooms">Apartamente</a></li>
+          <li><a href="#gallery" data-i18n="nav_gallery">Galerie</a></li>
+          <li><a href="#location" data-i18n="nav_location">Locație</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="ft_contact">Contact</h4>
+        <ul>
+          <li>Str. Tineretului 66, Costinești</li>
+          <li><a href="tel:+40732146555">0732 146 555</a></li>
+          <li><a href="mailto:contact@magiccostinesti.ro">contact@magiccostinesti.ro</a></li>
+          <li style="opacity:.6">Magic Star Turism SRL</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <span>© <span id="yr"></span> Magic Costinești · <span data-i18n="ft_rights">Toate drepturile rezervate</span></span>
+      <div class="ft-social">
+        <a href="https://www.facebook.com/magiccostinesti/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V6h-3a4 4 0 0 0-4 4v2H7v3h3v6h3v-6h3l1-3h-4v-2a1 1 0 0 1 1-1z"/></svg></a>
+        <a href="https://www.google.com/maps/place/Magic+Costinesti/@43.9536127,28.6374508,17z" target="_blank" rel="noopener" aria-label="Maps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.5-7-10a7 7 0 0 1 14 0c0 5.5-7 10-7 10z"/><circle cx="12" cy="11" r="2.5"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const I18N = {
+  ro:{
+    brand:'MAGIC<small>COSTINEȘTI</small>',
+    nav_about:'Despre',nav_amenities:'Facilități',nav_rooms:'Apartamente',nav_gallery:'Galerie',nav_location:'Locație',nav_book:'Rezervă',
+    hero_eyebrow:'Costinești · Litoralul Românesc',
+    hero_title:'Marea ta, <em>la 100 de pași</em> de confort.',
+    hero_lead:'Apartamente self-catering elegante în inima stațiunii Costinești — aer condiționat, terasă privată și plaja la doar 100 de metri.',
+    hero_btn1:'Verifică disponibilitatea',hero_btn2:'Vezi apartamentele',scroll:'Descoperă',
+    strip_rating:'Scor oaspeți',strip_beach:'Până la plajă',strip_ac:'Aer condiționat',strip_parking:'Parcare privată',
+    about_eyebrow:'Bun venit',about_title:'Un refugiu liniștit, în centrul stațiunii.',
+    about_p1:'Magic Costinești este situat la doar 100 de metri de plajă, oferind apartamente cu aer condiționat, chicinete complet echipate și parcare privată gratuită. Fiecare spațiu are o zonă de living confortabilă, baie proprie cu duș și o terasă unde poți savura dimineața cu o cafea.',
+    about_p2:'În imediata apropiere găsești restaurante, magazine, farmacii și Lacul Costinești, iar gara și stația de autobuz sunt la câteva minute de mers pe jos. Liniște, accesibilitate și marea de acasă — exact atât cât îți trebuie.',
+    about_btn:'Explorează cazarea',about_tag:'3 minute de mers până la mare',
+    amen_eyebrow:'Confort & facilități',amen_title:'Tot ce ai nevoie pentru un sejur perfect',amen_sub:'Detalii gândite pentru relaxare deplină, de la check-in până la plecare.',
+    am1_t:'Aer condiționat',am1_d:'Climatizare în fiecare apartament pentru zilele toride de vară.',
+    am2_t:'Chicinetă echipată',am2_d:'Plită, frigider și ustensile — gătești comod, în sistem self-catering.',
+    am3_t:'Parcare gratuită',am3_d:'Loc de parcare privat, fără costuri suplimentare, în incintă.',
+    am4_t:'Wi-Fi gratuit',am4_d:'Internet wireless în spațiile comune, pe toată durata sejurului.',
+    am5_t:'Terasă privată',am5_d:'Masă și scaune pe terasă — micul dejun sau o seară la aer liber.',
+    am6_t:'100 m de plajă',am6_d:'Nisipul și marea la trei minute de mers pe jos din apartament.',
+    am7_t:'Check-in flexibil',am7_d:'Recepție primitoare, check-in 15:00–20:00, personal vorbitor de engleză.',
+    am8_t:'Poziție centrală',am8_d:'Restaurante, magazine și Lacul Costinești la câțiva pași distanță.',
+    rooms_eyebrow:'Cazare',rooms_title:'Apartamente pentru fiecare escapadă',rooms_sub:'De la o evadare romantică în doi, la o vacanță relaxată în familie.',
+    r1_m1:'25 m²',r1_m2:'2 persoane',r1_m3:'Studio',r1_t:'Studio cu o cameră',
+    r1_l1:'Ideal pentru cupluri',r1_l2:'Aer condiționat & TV',r1_l3:'Chicinetă cu plită & frigider',r1_l4:'Terasă cu masă și scaune',
+    r2_m1:'60 m²',r2_m2:'4 persoane',r2_m3:'2 camere',r2_t:'Apartament cu două camere',
+    r2_l1:'Dormitor separat + living',r2_l2:'Spațios — extra mare, 60 m²',r2_l3:'Perfect pentru familii cu copii',r2_l4:'Canapea, TV, frigider & AC',
+    r_btn:'Cere ofertă',
+    gal_eyebrow:'Galerie',gal_title:'O privire asupra experienței',gal_sub:'Lumină, mare și spații primitoare — Costinești, la cel mai bun nivel.',
+    rev_eyebrow:'Recenzii oaspeți',rev_title:'Apreciat de cei care ne-au trecut pragul',rev_cap:'12 recenzii · „Bun”',
+    rev_intro:'Oaspeții ne laudă pentru liniște, curățenie, amplasarea aproape de plajă și personalul amabil de la recepție. Accesibilitate notată cu 10/10.',
+    rev1_q:'Liniște, aproape de plajă, aer condiționat, terasă cu masă și scaune, frigider și plită electrică!',rev1_w:'Monica P.',rev1_d:'Iunie 2025 · Studio 2 pers.',
+    rev2_q:'Personal drăguț la recepție, camere mari, patul și canapeaua foarte comode. Recomand cu încredere.',rev2_w:'Adriana C.',rev2_d:'Iulie 2025 · Apartament 2 camere',
+    rev3_q:'Primitor și curat. Au ținut cont că avem un copil micuț și ne-au cazat la parter. Foarte aproape de plajă.',rev3_w:'Claudia D.',rev3_d:'August 2025 · Familie',
+    loc_eyebrow:'Locație',loc_title:'În inima Costineștiului',loc_addr:'Strada Tineretului 66, 907090 Costinești, Județul Constanța',
+    loc_1:'Plaja',loc_2:'Centrul stațiunii',loc_3:'Gară & stație autobuz',loc_4:'Lacul Costinești',loc_btn:'Deschide în Google Maps',
+    cta_eyebrow:'Rezervă-ți vara',cta_title:'Marea de acasă te așteaptă',cta_sub:'Contactează-ne direct pentru disponibilitate și cele mai bune tarife. Rezervare confirmată direct de unitate.',cta_btn:'Sună pentru rezervare',
+    ft_about:'Apartamente self-catering la 100 m de plajă, în centrul stațiunii Costinești. Confort, liniște și marea aproape de tine.',
+    ft_nav:'Navigare',ft_contact:'Contact',ft_rights:'Toate drepturile rezervate'
+  },
+  en:{
+    brand:'MAGIC<small>COSTINEȘTI</small>',
+    nav_about:'About',nav_amenities:'Amenities',nav_rooms:'Apartments',nav_gallery:'Gallery',nav_location:'Location',nav_book:'Book',
+    hero_eyebrow:'Costinești · Romanian Seaside',
+    hero_title:'Your sea, <em>just 100 steps</em> from comfort.',
+    hero_lead:'Elegant self-catering apartments in the heart of Costinești — air conditioning, a private terrace and the beach only 100 metres away.',
+    hero_btn1:'Check availability',hero_btn2:'View apartments',scroll:'Discover',
+    strip_rating:'Guest score',strip_beach:'To the beach',strip_ac:'Air conditioning',strip_parking:'Private parking',
+    about_eyebrow:'Welcome',about_title:'A quiet retreat in the heart of the resort.',
+    about_p1:'Magic Costinești sits just 100 metres from the beach, offering air-conditioned apartments, fully equipped kitchenettes and free private parking. Each space has a comfortable living area, a private bathroom with shower, and a terrace to enjoy your morning coffee.',
+    about_p2:'Restaurants, shops, pharmacies and Costinești Lake are all close by, while the train and bus stations are a short walk away. Calm, convenient and right by the sea — exactly what you need.',
+    about_btn:'Explore the stay',about_tag:'A 3-minute walk to the sea',
+    amen_eyebrow:'Comfort & amenities',amen_title:'Everything you need for a perfect stay',amen_sub:'Thoughtful details for complete relaxation, from check-in to departure.',
+    am1_t:'Air conditioning',am1_d:'Climate control in every apartment for hot summer days.',
+    am2_t:'Equipped kitchenette',am2_d:'Stove, fridge and utensils — cook with ease, self-catering style.',
+    am3_t:'Free parking',am3_d:'Private on-site parking space at no extra cost.',
+    am4_t:'Free Wi-Fi',am4_d:'Wireless internet in the common areas throughout your stay.',
+    am5_t:'Private terrace',am5_d:'Table and chairs on the terrace — breakfast or an evening outdoors.',
+    am6_t:'100 m to the beach',am6_d:'Sand and sea just a three-minute walk from your apartment.',
+    am7_t:'Flexible check-in',am7_d:'Welcoming reception, check-in 15:00–20:00, English-speaking staff.',
+    am8_t:'Central location',am8_d:'Restaurants, shops and Costinești Lake just steps away.',
+    rooms_eyebrow:'Accommodation',rooms_title:'Apartments for every getaway',rooms_sub:'From a romantic escape for two to a relaxed family holiday.',
+    r1_m1:'25 m²',r1_m2:'2 guests',r1_m3:'Studio',r1_t:'One-room studio',
+    r1_l1:'Ideal for couples',r1_l2:'Air conditioning & TV',r1_l3:'Kitchenette with stove & fridge',r1_l4:'Terrace with table and chairs',
+    r2_m1:'60 m²',r2_m2:'4 guests',r2_m3:'2 rooms',r2_t:'Two-room apartment',
+    r2_l1:'Separate bedroom + living room',r2_l2:'Spacious — extra large, 60 m²',r2_l3:'Perfect for families with children',r2_l4:'Sofa, TV, fridge & AC',
+    r_btn:'Request a quote',
+    gal_eyebrow:'Gallery',gal_title:'A glimpse of the experience',gal_sub:'Light, sea and welcoming spaces — Costinești at its best.',
+    rev_eyebrow:'Guest reviews',rev_title:'Loved by those who have stayed with us',rev_cap:'12 reviews · “Good”',
+    rev_intro:'Guests praise us for the quiet, the cleanliness, the location near the beach and the friendly reception staff. Accessibility rated 10/10.',
+    rev1_q:'Quiet, close to the beach, air conditioning, a terrace with table and chairs, fridge and an electric stove!',rev1_w:'Monica P.',rev1_d:'June 2025 · Studio for 2',
+    rev2_q:'Lovely reception staff, large rooms, very comfortable bed and sofa. Highly recommended.',rev2_w:'Adriana C.',rev2_d:'July 2025 · Two-room apartment',
+    rev3_q:'Welcoming and clean. They made sure to give us a ground-floor unit since we had a small child. Very close to the beach.',rev3_w:'Claudia D.',rev3_d:'August 2025 · Family',
+    loc_eyebrow:'Location',loc_title:'In the heart of Costinești',loc_addr:'66 Tineretului Street, 907090 Costinești, Constanța County',
+    loc_1:'The beach',loc_2:'Resort centre',loc_3:'Train & bus station',loc_4:'Costinești Lake',loc_btn:'Open in Google Maps',
+    cta_eyebrow:'Book your summer',cta_title:'The sea is waiting for you',cta_sub:'Contact us directly for availability and the best rates. Reservation confirmed directly by the property.',cta_btn:'Call to book',
+    ft_about:'Self-catering apartments 100 m from the beach, in the heart of Costinești resort. Comfort, calm and the sea close to you.',
+    ft_nav:'Navigation',ft_contact:'Contact',ft_rights:'All rights reserved'
+  }
+};
+
+function setLang(lang){
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k = el.getAttribute('data-i18n');
+    if(I18N[lang] && I18N[lang][k]!==undefined) el.innerHTML = I18N[lang][k];
+  });
+  document.querySelectorAll('#lang button').forEach(b=>b.classList.toggle('active', b.dataset.lang===lang));
+  try{localStorage.setItem('mc_lang', lang);}catch(e){}
+}
+document.querySelectorAll('#lang button').forEach(b=>{
+  b.addEventListener('click',()=>setLang(b.dataset.lang));
+});
+let saved='ro'; try{saved=localStorage.getItem('mc_lang')||'ro';}catch(e){}
+setLang(saved);
+
+// nav scroll state
+const nav=document.getElementById('nav');
+const onScroll=()=>nav.classList.toggle('scrolled', window.scrollY>60);
+window.addEventListener('scroll',onScroll); onScroll();
+
+// mobile menu
+const burger=document.getElementById('burger');
+const links=document.getElementById('navlinks');
+burger.addEventListener('click',()=>links.classList.toggle('open'));
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+
+// reveal on scroll
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
